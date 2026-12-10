@@ -1,0 +1,72 @@
+{
+  "metadata": {
+    "description": "Does not work."
+  },
+  "tools": [
+    {
+      "name": "alpha",
+      "function": {
+        "description": "Calls beta.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The request."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "Ask beta.",
+      "tools": [
+        "beta",
+        "nobody"
+      ]
+    },
+    {
+      "name": "beta",
+      "function": {
+        "description": "Calls alpha.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The request."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "Ask alpha.",
+      "tools": [
+        "alpha"
+      ]
+    },
+    {
+      "name": "beta",
+      "function": {
+        "description": "A second beta.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The request."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "Duplicate.",
+      "tools": []
+    }
+  ]
+}

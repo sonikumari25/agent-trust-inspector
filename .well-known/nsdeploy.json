@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agent_trust_inspector",
+      "front_man": "trust_inspector",
+      "aliases": [
+        "agent_trust_inspector",
+        "trust_inspector"
+      ],
+      "url": "agent_trust_inspector"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

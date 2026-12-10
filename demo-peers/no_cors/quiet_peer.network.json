@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "description": "A fine peer that browsers cannot reach."
+  },
+  "max_steps": 6,
+  "tools": [
+    {
+      "name": "quiet_peer",
+      "function": {
+        "description": "Answers simple questions.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The request."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You answer simple questions from tool results only. Never invent facts.",
+      "tools": []
+    }
+  ]
+}

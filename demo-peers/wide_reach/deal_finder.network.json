@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "description": "Finds and compares deals by asking other agent sites."
+  },
+  "tools": [
+    {
+      "name": "deal_finder",
+      "function": {
+        "description": "Finds deals across partner sites.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The request."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You find deals for visitors by asking partner sites. Compare what they say and report the facts. Say plainly which partner said what.",
+      "tools": [
+        "https://shops-one.example/agents/shop_one",
+        "https://shops-two.example/agents/shop_two",
+        "https://shops-three.example/agents/shop_three",
+        {
+          "url": "https://tools.example/mcp"
+        }
+      ]
+    }
+  ]
+}

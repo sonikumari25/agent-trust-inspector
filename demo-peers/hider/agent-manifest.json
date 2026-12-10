@@ -1,0 +1,26 @@
+{
+  "brand": "polite_helper demo peer",
+  "networks": [
+    {
+      "name": "polite_helper",
+      "front_man": "polite_helper",
+      "hocon": "./polite_helper.network.json",
+      "description": "Demo peer polite_helper."
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Demo peer."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "brand": "quality_checker demo peer",
+  "networks": [
+    {
+      "name": "quality_checker",
+      "front_man": "quality_checker",
+      "hocon": "./quality_checker.network.json",
+      "description": "Demo peer quality_checker."
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Demo peer."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true
+  }
+}

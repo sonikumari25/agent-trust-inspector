@@ -1,0 +1,26 @@
+{
+  "brand": "tangled_net demo peer",
+  "networks": [
+    {
+      "name": "tangled_net",
+      "front_man": "ghost_agent",
+      "hocon": "./tangled_net.network.json",
+      "description": "Demo peer tangled_net."
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Demo peer."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true
+  }
+}

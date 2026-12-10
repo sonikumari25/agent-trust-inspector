@@ -1,0 +1,77 @@
+{
+  "brand": "Agent Trust Inspector",
+  "networks": [
+    {
+      "name": "agent_trust_inspector",
+      "front_man": "trust_inspector",
+      "hocon": "./agent_trust_inspector.network.json",
+      "description": "I inspect another agent site's published network and explain what it can reach and what its instructions say.",
+      "tags": [
+        "agentified-website",
+        "trust"
+      ],
+      "sample_queries": [
+        "Inspect https://peer.example/agents/transit",
+        "What does the last report mean in plain words?",
+        "Why was that peer flagged, and what should I check myself?",
+        "Is that site definitely safe to link to?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "The inspector's agents call no peer networks. Its page code reads a peer's public files only after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agent_trust_inspector",
+    "front_man": "trust_inspector",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agent_trust_inspector",
+        "front_man": "trust_inspector",
+        "aliases": [
+          "agent_trust_inspector",
+          "trust_inspector"
+        ],
+        "url": "agent_trust_inspector"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_inspector_state",
+      "inspect_site"
+    ]
+  }
+}

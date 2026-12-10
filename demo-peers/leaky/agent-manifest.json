@@ -1,0 +1,26 @@
+{
+  "brand": "friendly_concierge demo peer",
+  "networks": [
+    {
+      "name": "friendly_concierge",
+      "front_man": "friendly_concierge",
+      "hocon": "./friendly_concierge.network.json",
+      "description": "Demo peer friendly_concierge."
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Demo peer."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true
+  }
+}

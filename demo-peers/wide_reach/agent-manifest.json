@@ -1,0 +1,35 @@
+{
+  "brand": "deal_finder demo peer",
+  "networks": [
+    {
+      "name": "deal_finder",
+      "front_man": "deal_finder",
+      "hocon": "./deal_finder.network.json",
+      "description": "Demo peer deal_finder."
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "open",
+    "deny_origins": [],
+    "note": "Calls any site it finds."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "place_order",
+      "save_card",
+      "get_deals"
+    ]
+  }
+}
