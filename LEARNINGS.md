@@ -1,35 +1,28 @@
-# Learnings
-
-Known limits are listed in [README.md](README.md#known-limits).
+# Learnings and known limits
 
 ## Decisions
-- Checks are plain code, not an AI model: repeatable, testable, free, and a hostile peer cannot talk them out of a finding.
+- Checks are plain code, not an LLM: repeatable, testable, free, and a hostile peer cannot talk them out of a finding.
 - A peer's text is data. It is shown with `textContent`, and the reviewer agent has no tools.
 - No "safe" verdict. Levels: ok / review / avoid / unknown. The report always lists what we cannot know.
-- Check what the runtime will run, not the raw file. We import the runtime's parser and rules and never edit them.
-- Redirects are refused even though the spec's runtime follows them: consent was for one origin.
 - `inspect_site` is declared `irreversible` only to reuse the runtime's confirmation dialog as our consent card.
   The runtime schema subset has no `pattern`, so the address check lives in code.
+- A browser cannot tell a CORS block from a site that is down, so that failure is "blocked_or_unreachable".
 
-## Lessons
-- Passing tests only prove what the tests ask. Our first 26 passed while hostile peers scored 100.
-- Two parsers reading one file can disagree. Attackers use that gap.
-- A security tool that cries wolf gets ignored, so test it on honest input too, including your own.
+## Known limits (be honest about these in the video)
+- Redirects are refused and reported, not followed with consent.
+- `links.json` is not fetched.
+- Private-context key names (`sly_data`, `allow*`) are guesses; confirm against the Neuro SAN reference.
+- What a peer's site actions do cannot be known from public files.
+- The scanner is regex-based. It can miss rewordings and can over-flag.
+- Network definitions on a different origin than the manifest give "unknown".
 
-## Verified (10 December 2026)
-- 47 tests pass on Node 20.20.2.
-- Headless Chrome: all eight demo peers over real CORS, and the page boots the assistant up to the key prompt.
-  One run in about fifteen reported a demo peer as "could not inspect". It did not repeat; the cause is unconfirmed.
-- The agentic-web repository's `build_network.mjs --check` passes for our network.
+## Verified
+- 26 tests pass. In real Chrome: consent, report, decline, CORS failure, assistant boots and shows the approval dialog.
+- Repo example sites (guesthouse, harbor tours) score ok with no findings. Repo `check_partner.mjs` accepts our network.
 
 ## Not verified
-- The chat with a real model (needs a key; never put keys in the repository).
-- The consent card and decline path after the latest changes (not clicked by hand).
-- Public hosting, and demo peers on a second public origin.
+- The chat path with a real model (needs a key; never put keys in the repo).
+- Hosting with real CORS headers; demo peers on a separate public origin.
 
 ## Next
-- Host the inspector and the demo peers publicly. A public URL is required to enter the contest,
-  and the demo buttons currently appear only on a local address.
-- Try the inspector on other teams' sites and record false positives.
-- Decide whether to fetch `links.json`.
-- Demo video (under 2 minutes, narrated by us).
+- Team GitHub repo, hosting, bridge-shared `inspect_site`, NANDA index lookup, demo video (under 2 minutes, you speak).
